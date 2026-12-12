@@ -13,7 +13,6 @@ from backend.api.kernels import router as kernels_router
 from backend.api.cluster import router as cluster_router
 from backend.api.ws import router as ws_router
 from backend.api.auth import router as auth_router
-from backend.api.ai_assistant import router as ai_router
 
 # Path to the frontend build
 FRONTEND_BUILD = Path(__file__).resolve().parent.parent / "frontend" / "dist"
@@ -57,28 +56,27 @@ class LANAccessMiddleware:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Startup
-    print(f"")
-    print(f"  ╔══════════════════════════════════════════════════════════╗")
-    print(f"  ║               MBM Book v{settings.app_version}                           ║")
-    print(f"  ║       Distributed Multi-Language Notebook Platform      ║")
-    print(f"  ╠══════════════════════════════════════════════════════════╣")
-    print(f"  ║  Server  : http://{settings.host_ip}                        ║")
-    print(f"  ║  API Docs: http://{settings.host_ip}/docs                   ║")
-    print(f"  ║  LAN     : {settings.allowed_subnet} ║")
-    print(f"  ╚══════════════════════════════════════════════════════════╝")
-    print(f"")
+    print("")
+    print("  MBM Book v" + settings.app_version)
+    print("  Distributed Multi-Language Notebook Platform")
+    print("  --------------------------------------------------------")
+    print("  Server  : http://" + settings.host_ip)
+    print("  API Docs: http://" + settings.host_ip + "/docs")
+    print("  LAN     : " + settings.allowed_subnet)
+    print("  --------------------------------------------------------")
+    print("")
 
     # Register this PC as a cluster node
     from backend.services.cluster_manager import cluster_manager
     import socket
     hostname = socket.gethostname()
     await cluster_manager.register_node(hostname, settings.host_ip, is_head=True)
-    print(f"  ✅ Registered as head node: {hostname} ({settings.host_ip})")
-    print(f"")
+    print(f"  Registered as head node: {hostname} ({settings.host_ip})")
+    print("")
 
     yield
     # Shutdown
-    print(f"  🛑 Shutting down {settings.app_name}")
+    print(f"  Shutting down {settings.app_name}")
 
 
 app = FastAPI(
@@ -104,7 +102,6 @@ app.include_router(auth_router, prefix=f"{settings.api_prefix}/auth", tags=["aut
 app.include_router(notebooks_router, prefix=f"{settings.api_prefix}/notebooks", tags=["notebooks"])
 app.include_router(kernels_router, prefix=f"{settings.api_prefix}/kernels", tags=["kernels"])
 app.include_router(cluster_router, prefix=f"{settings.api_prefix}/cluster", tags=["cluster"])
-app.include_router(ai_router, prefix=f"{settings.api_prefix}/ai", tags=["ai"])
 app.include_router(ws_router, prefix="/ws", tags=["websocket"])
 
 

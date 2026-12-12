@@ -4,7 +4,6 @@ import { Sidebar } from './components/Sidebar'
 import { NotebookView } from './components/NotebookView'
 import { ClusterPanel } from './components/ClusterPanel'
 import { ResizeHandle } from './components/ResizeHandle'
-import { AIAssistant } from './components/ai/AIAssistant'
 import { useNotebookStore } from './stores/notebookStore'
 import { useThemeStore } from './stores/themeStore'
 import { wsService } from './services/websocket'
@@ -148,7 +147,6 @@ export default function App() {
               </div>
             </>
           )}
-          <AIAssistant isMobile />
         </div>
       </div>
     )
@@ -163,7 +161,6 @@ export default function App() {
           <NotebookView />
         </main>
         {rightPanels}
-        <AIAssistant />
       </div>
     </div>
   )

@@ -1,7 +1,6 @@
 import { useRef } from 'react'
-import { Plus, RotateCcw, Save, Download, PanelLeftClose, PanelLeftOpen, Server, Upload, Bot } from 'lucide-react'
+import { Plus, RotateCcw, Save, Download, PanelLeftClose, PanelLeftOpen, Server, Upload } from 'lucide-react'
 import { useNotebookStore } from '../stores/notebookStore'
-import { useAIStore } from '../stores/aiStore'
 import { ThemeToggle } from './ThemeToggle'
 import { AnimatedTitle } from './AnimatedTitle'
 import { api } from '../services/api'
@@ -13,7 +12,6 @@ export function Toolbar() {
     setNotebookTitle, toggleSidebar, toggleClusterPanel,
     saveNotebook, downloadNotebook,
   } = useNotebookStore()
-  const { isOpen: aiOpen, toggleOpen: toggleAI } = useAIStore()
 
   async function handleUploadFiles(fileList: FileList | null) {
     if (!fileList || fileList.length === 0) return
@@ -121,18 +119,6 @@ export function Toolbar() {
         <ThemeToggle />
 
         <div className="w-px h-5 bg-line mx-0.5" />
-
-        {/* AI Assistant toggle */}
-        <button onClick={toggleAI}
-          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors border
-            ${aiOpen
-              ? 'bg-accent text-white border-accent'
-              : 'bg-surface-tertiary hover:bg-line-hover text-content-secondary hover:text-content-primary border-line'
-            }`}
-          title="Toggle AI Coding Assistant">
-          <Bot size={14} />
-          <span className="hidden lg:inline">AI</span>
-        </button>
 
         {/* Cluster toggle */}
         <button onClick={toggleClusterPanel}
